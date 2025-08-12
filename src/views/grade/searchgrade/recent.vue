@@ -43,7 +43,7 @@ const getRecentGrade = async (id) => {
 // 调用获取成绩函数
 onMounted(() => {
   //获取strog内存贮的userId
-  var id = localStorage.getItem('userID')
+  var id = localStorage.getItem('userId')
   getRecentGrade(id);
   //获取storage内存放的user
   storageUserName.value = JSON.parse(localStorage.getItem('loginUser'))

@@ -29,7 +29,7 @@ const getNowGrade = async (id) => {
 }
 onMounted(() => {
   //获取storage内存贮的userId
-  var id = localStorage.getItem('userID')
+  var id = localStorage.getItem('userId')
   getNowGrade(id)
 })
 
@@ -71,7 +71,7 @@ const getScoreLevelText = (score, fullScore) => {
             <span class="total-score">{{ examResult.totalScore }}</span>
           </el-descriptions-item>
           <el-descriptions-item label="省排名">
-            <span class="rank">{{ examResult.provinceRank }}</span>
+            <span class="rank">{{ examResult.Rank }}</span>
           </el-descriptions-item>
         </el-descriptions>
 

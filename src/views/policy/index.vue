@@ -65,8 +65,9 @@
         <el-pagination
           v-if="newsList.length > 0"
           layout="prev, pager, next"
-          :total="100"
-          :page-size="9"
+          :total="Total"
+          :page-size="6"
+          :current-page="CPage"
           @current-change="handlePageChange"
           background
         />
@@ -86,6 +87,11 @@ const router = useRouter()
 const newsList = ref([])
 const loading = ref(false)
 const activeTab = ref('latest')
+// 分页相关，没做总数统计。
+const Total = ref(10)
+const CPage = ref(1)
+
+const Result = ref()
 
 
 const DataModle = ref({
@@ -98,13 +104,33 @@ const DataModle = ref({
 // 教育相关新闻数据
 const fetchNews = async (currentPage) => {
 
+
   loading.value = true
   DataModle.value = (await getNewsList(currentPage)).data;
+  
+  
+
+    // 根据当前标签获取对应的数据
+    if (activeTab.value === 'latest') {
+      newsList.value = DataModle.value.latest;
+    } else if (activeTab.value === 'policy') {
+      newsList.value = DataModle.value.policy;
+    } else if (activeTab.value === 'campus') {
+      newsList.value = DataModle.value.campus;
+    } else if (activeTab.value === 'technology') {
+      newsList.value = DataModle.value.technology;
+    }
+
+    // 如果没有数据，则显示最新资讯
+    if (!newsList.value || newsList.value.length === 0) {
+      newsList.value = DataModle.value.latest;
+    }
 
   console.log(DataModle.value)
     const newsData = DataModle.value
     
     newsList.value = newsData[activeTab.value] || newsData.latest
+    CPage.value = currentPage // 添加这一行来更新当前页码
     loading.value = false
  
 }
@@ -127,6 +153,7 @@ const goBack = () => {
 
 // 标签页切换
 const handleTabChange = (tabName) => {
+  CPage.value = 1 // 重置当前页为第一页
   fetchNews(1) // 重置为第一页
 }
 

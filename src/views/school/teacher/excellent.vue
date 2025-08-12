@@ -6,7 +6,7 @@ import { getExcellentTeachers,getTeacherReports } from '@/views/school/api.js'
 const ruleForm = ref({
   id:1,
   currentPage: 1,
-  region: 1,
+  region: "",
   gender: '',
   name: ''
 })
@@ -17,7 +17,8 @@ const onQuery = async() => {
   ruleForm.value.currentPage = currentPage.value
   await getExcellentTeachers(ruleForm.value).then(data => {
     // 处理查询结果
-    teachers.value = data.data
+    teachers.value = data.data.excellentTeachers
+    pageTotal.value = data.data.total
 
   }).catch(error => {
     // 处理查询错误 提示
@@ -30,7 +31,7 @@ const onQuery = async() => {
 //老师展示
 const teachers = ref([
   {
-    id: 1,
+    teacherId: 1,
     name:'',
     subject: '',
     img: '',
@@ -104,6 +105,7 @@ onMounted(() => {
           <el-col :span="6">
             <el-form-item label="性别" prop="gender">
               <el-select v-model="ruleForm.gender" placeholder="请选择性别" style="width: 100%">
+                <el-option label="全部" value="" />
                 <el-option label="男" value="1" />
                 <el-option label="女" value="2" />
               </el-select>
@@ -111,8 +113,8 @@ onMounted(() => {
           </el-col>
 
           <el-col :span="6">
-            <el-form-item label="学校" prop="region">
-              <el-select v-model="ruleForm.region" placeholder="请选择学校" style="width: 100%">
+           <el-select v-model="ruleForm.region" placeholder="请选择学校" style="width: 100%">
+                <el-option label="全部学校" value="" />
                 <el-option label="第一中学" value="1" />
                 <el-option label="第二中学" value="2" />
                 <el-option label="第三中学" value="3" />
@@ -120,7 +122,6 @@ onMounted(() => {
                 <el-option label="第五中学" value="5" />
                 <el-option label="第六中学" value="6" />
               </el-select>
-            </el-form-item>
           </el-col>
 
           <el-col :span="6">
@@ -147,7 +148,7 @@ onMounted(() => {
         </div>
       </template>
       <div class="teacher-grid">
-        <el-card v-for="teacher in teachers" :key="teacher.id" class="teacher-card" @click="showTeacher(teacher.id)">
+        <el-card v-for="teacher in teachers" :key="teacher.teacherId" class="teacher-card" @click="showTeacher(teacher.teacherId)">
           <div class="teacher-content">
             <div class="teacher-avatar">
               <img :src="teacher.img" :alt="teacher.name" class="teacher-img" />
@@ -155,7 +156,7 @@ onMounted(() => {
             <div class="teacher-info">
               <h3 class="teacher-name">{{ teacher.name }}</h3>
               <p class="teacher-subject">{{ teacher.subject }}教师</p>
-              <p class="teacher-school">{{['第一中学', '第二中学', '第三中学', '第四中学', '第五中学', '第六中学'][teacher.school - 1] }}</p>
+              <p class="teacher-school">{{['第一中学', '第二中学', '第三中学', '第四中学', '第五中学', '第六中学'][teacher.schoolId - 1] }}</p>
             </div>
           </div>
         </el-card>
@@ -175,7 +176,7 @@ onMounted(() => {
         <!-- 右侧信息部分 -->
         <div class="info-container">
           <div class="detail-row">
-            <el-tag type="primary" effect="dark">{{ ['第一中学', '第二中学', '第三中学', '第四中学', '第五中学', '第六中学'][teacherInfo.school-1] }}</el-tag>
+            <el-tag type="primary" effect="dark">{{ ['第一中学', '第二中学', '第三中学', '第四中学', '第五中学', '第六中学'][teacherInfo.schoolId-1] }}</el-tag>
           </div>
           <div class="detail-row">
             <h2 class="teacher-full-name">{{ teacherInfo.name }}</h2>
@@ -264,14 +265,20 @@ onMounted(() => {
 
 .teacher-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: 20px;
+  padding: 20px 0;
 }
 
 .teacher-card {
   cursor: pointer;
   transition: all 0.3s ease;
   border: 1px solid #ebeef5;
+  height: 200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }
 
 .teacher-card:hover {
@@ -282,6 +289,12 @@ onMounted(() => {
 
 .teacher-content {
   text-align: center;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }
 
 .teacher-avatar {

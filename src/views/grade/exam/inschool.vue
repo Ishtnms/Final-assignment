@@ -49,7 +49,7 @@ const getAwardStats = async(id) =>{
 }
 onMounted(() => {
   //获取存储在storage中的用户id
-  var id = localStorage.getItem('userID')
+  var id = localStorage.getItem('userId')
   getAwardStats(id) 
 })
 </script>

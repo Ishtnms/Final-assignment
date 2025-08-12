@@ -74,17 +74,7 @@
               </el-col>
             </el-row>
           </div>
-          
-          <div class="pagination-container">
-            <el-pagination
-              v-model:current-page="currentPage"
-              :page-size="pageSize"
-              :total="competitions.length"
-              layout="prev, pager, next"
-              background
-              @current-change="handlePageChange"
-            />
-          </div>
+         
         </el-card>
       </el-col>
       
@@ -123,7 +113,7 @@
               </el-form-item>
               
               <el-form-item label="班级" prop="class">
-                <el-input v-model="registrationForm.class" placeholder="请输入班级，如：1班" />
+                <el-input v-model="registrationForm.clazz" placeholder="请输入班级，如：1班" />
               </el-form-item>
               
               <el-form-item label="联系电话" prop="phone">
@@ -196,8 +186,8 @@ import {getCompetitionList,submitCompetitionRegistration} from '@/views/test/api
 const router = useRouter()
 
 // 分页相关
-const currentPage = ref(1)
-const pageSize = ref(5)
+// const currentPage = ref(1)
+// const pageSize = ref(5)
 
 // 搜索关键词
 const searchKeyword = ref('')
@@ -223,17 +213,17 @@ const competitions = ref([
   }
 ])
 //获取竞赛数据
-const getTL = async (page)=>{
-  competitions.value = (await getCompetitionList(page)).data
+const getTL = async ()=>{
+  competitions.value = (await getCompetitionList()).data
 }
 onMounted(()=>{
-  getTL(1)
+  getTL()
 })
 // 处理分页变化
-const handlePageChange = (page) => {
-  currentPage.value = page
-  getTL(page)
-}
+// const handlePageChange = (page) => {
+//   currentPage.value = page
+//   getTL(page)
+// }
 
 // 过滤后的竞赛数据
 const filteredCompetitions = computed(() => {
@@ -251,10 +241,11 @@ const selectedCompetition = ref(null)
 
 // 报名表单数据
 const registrationForm = reactive({
+  userId: 1,
   name: '',
   school: '',
   grade: '',
-  class: '',
+  clazz: '',
   phone: '',
   teacher: '',
   idCard: '',
@@ -272,7 +263,7 @@ const registrationRules = {
   grade: [
     { required: true, message: '请选择年级', trigger: 'change' }
   ],
-  class: [
+  clazz: [
     { required: true, message: '请输入班级', trigger: 'blur' }
   ],
   phone: [
@@ -325,14 +316,17 @@ const submitRegistration = () => {
     ElMessage.warning('请先选择要报名的竞赛')
     return
   }
-  
+  const competitionId = selectedCompetition.value.id
+  console.log(competitionId)
   registrationFormRef.value.validate( async (valid) => {
     if (valid) {
       isSubmitting.value = true
       //获取storage中的id
-      const userId = localStorage.getItem('userID')
-      const result = (await submitCompetitionRegistration(userId, registrationForm)).code
-        if(result === 1){
+      const userId = localStorage.getItem('userId')
+      registrationForm.userId = userId
+      console.log(registrationForm)
+      const result = (await submitCompetitionRegistration(competitionId, registrationForm)).data
+        if(result.code == 1){
         isSubmitting.value = false
         ElMessageBox.alert(
           `报名成功！<br/>

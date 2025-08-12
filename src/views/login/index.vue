@@ -35,12 +35,12 @@ const handleLogin = async () => {
         
         if (response.code === 1) {
           // 登录成功
-          const { token, user ,userID } = response.data
+          const { token, user ,userId } = response.data
           
           // 存储token和用户信息
           localStorage.setItem('token', token)
           localStorage.setItem('loginUser', JSON.stringify(user))
-          localStorage.setItem('userID', userID)
+          localStorage.setItem('userId', userId)
           
           ElMessage.success('登录成功')
           

@@ -1,9 +1,11 @@
 // src/utils/request.js
 import axios from 'axios'
 
+// https://m1.apifoxmock.com/m1/6410407-6107631-default
+//前端测试使用网址
 // 创建 axios 实例
 const service = axios.create({
-  baseURL:'https://m1.apifoxmock.com/m1/6410407-6107631-default', // 设置基础URL
+  baseURL:'http://192.168.86.128:8080', // 设置基础URL
   timeout: 5000 // 请求超时时间
 })
 export  function request(config) {
@@ -20,10 +22,10 @@ service.interceptors.request.use(
   config => {
     // 在发送请求之前做些什么
     // 可以在这里添加认证token等
-    // const token = localStorage.getItem('access_token')
-    // if (token) {
-    //   config.headers['Authorization'] = 'Bearer ' + token
-    // }
+    const token = localStorage.getItem('token')
+    if (token) {
+      config.headers['Authorization'] = token
+    }
     return config
   },
   error => {
@@ -32,6 +34,7 @@ service.interceptors.request.use(
     return Promise.reject(error)
   }
 )
+
 
 // 响应拦截器
 service.interceptors.response.use(

@@ -24,7 +24,7 @@ const getOutAwards = async (id) => {
 }
 onMounted(() => {
   //获取存储在storage中的用户id
-  var id = localStorage.getItem('userID')
+  var id = localStorage.getItem('userId')
   getOutAwards(id);
 })
 // 竞赛统计（前端计算）

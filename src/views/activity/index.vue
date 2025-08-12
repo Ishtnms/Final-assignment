@@ -258,7 +258,7 @@ const confirmRegistration = (activity) => {
 // 执行报名操作
 const registerActivity = async (activity) => {
   //获取storage内存贮的userID
-  var id = localStorage.getItem('userID')
+  var id = localStorage.getItem('userId')
   const result =  (await registerForActivity(activity.id, id)).code
   if( result === 1){
   // 模拟报名过程

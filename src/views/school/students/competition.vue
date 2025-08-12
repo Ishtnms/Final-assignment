@@ -136,7 +136,6 @@ const getRankType = (rank) => {
               </div>
             </template>
           </el-table-column>
-          <el-table-column prop="province" label="所在地区" width="120" align="center" />
           <el-table-column prop="teachers" label="教师人数" width="120" align="center" />
           <el-table-column prop="awardCount" label="获奖总数" width="120" align="center">
             <template #default="scope">
